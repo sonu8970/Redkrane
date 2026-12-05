@@ -108,6 +108,8 @@ header .brand,header nav a{text-shadow:0 1px 10px rgba(0,0,0,.6)}
 /* splash intro */
 html.sp-lock{overflow:hidden}
 #sp{position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;animation:spOut .7s ease 4.3s forwards;cursor:pointer}
+.sp-hint{position:absolute;left:50%;top:min(calc(50% + 200px),calc(100% - 140px));transform:translateX(-50%);font:600 .8rem/1 'Chakra Petch','Barlow',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;border:0;background:#D61F26;padding:11px 18px;white-space:nowrap;animation:spHint .5s ease both}
+@keyframes spHint{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
 #sp.out{animation:none;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .7s ease,visibility 0s .7s}
 @keyframes spOut{to{opacity:0;visibility:hidden;pointer-events:none}}
 #sp .sp-glow{position:absolute;top:calc(50% - 50px);left:50%;width:min(95vw,560px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(214,31,38,.2),transparent 62%);opacity:0;animation:spGlow 1.8s ease .2s forwards}
@@ -498,7 +500,7 @@ header:not(.sc) .brand img.wm{filter:brightness(0) invert(1)}
   <h3 class="gh">Featured games</h3><div class="grid c3" id="gm-ft"><p class="gx">Featured games will be shown here once titles are published.</p></div>
 </div></section>
 
-<section class="alt" id="submit"><div class="wrap"><h2>Your game. Our publishing vision.</h2><p class="lede">Have an original game and looking for a publishing opportunity? Redkrane welcomes independent developers and studios interested in exploring publishing partnerships.</p><p>We want to understand the game, the team behind it and what kind of support would make a meaningful difference.</p><div class="acts"><a class="btn gold" href="#submit-game">Submit your game</a><a class="btn" href="#submission-guide">Submission guide</a></div>
+<section class="alt" id="submit"><div class="wrap"><h2>Your game. Our publishing vision.</h2><p class="lede">Have an original game and looking for a publishing opportunity? Redkrane welcomes independent developers and studios interested in exploring publishing partnerships.</p><p>We want to understand the game, the team behind it and what kind of support would make a meaningful difference.</p><div class="acts"><a class="btn gold" href="https://publish.redkrane.com">Submit your game</a><a class="btn" href="#submission-guide">Submission guide</a></div>
 <p class="small-note">Submitting a game does not guarantee a publishing agreement. We review submissions before discussing any potential partnership.</p></div></section>
 <script>
 (function(){
@@ -705,19 +707,23 @@ var SOCIAL={x:"",in:"",ig:""};
 if(m&&l){var es=m.getAttribute('data-o')||m.src;l.src=es;var l2=document.getElementById('spl2');if(l2)l2.src=es;var sh=document.getElementById('spsh');if(sh){sh.style.webkitMaskImage=sh.style.maskImage='url('+es+')'}}var wmh=document.querySelector('header .brand img.wm'),wms=document.getElementById('spwm');if(wmh&&wms)wms.src=wmh.src;root.classList.add('sp-lock');
 var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,t;
 function done(){clearTimeout(t);if(!sp.parentNode)return;sp.classList.add('out');root.classList.remove('sp-lock');setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},800)}
-t=setTimeout(done,calm?1400:4400);sp.addEventListener('click',done);
-/* Deep Hindi voice says "Redkrane" when the wordmark reveals */
-(function(){var ss=window.speechSynthesis;if(!ss||typeof SpeechSynthesisUtterance==='undefined')return;var said=false;
+t=setTimeout(done,calm?1400:4400);/* Deep Hindi voice says "Redkrane" when the wordmark reveals. Browsers block sound until the first tap, so a "Tap for sound" hint appears and the first tap plays it. */
+(function(){var ss=window.speechSynthesis,said=false,need=false,hint=null,ok=ss&&typeof SpeechSynthesisUtterance!=='undefined';
+function showHint(){if(said||hint||!sp.parentNode)return;need=true;hint=document.createElement('span');hint.className='sp-hint';hint.textContent='Tap for sound';sp.appendChild(hint)}
+function hideHint(){need=false;if(hint&&hint.parentNode)hint.parentNode.removeChild(hint);hint=null}
 function pick(){var v=ss.getVoices()||[],hi=v.filter(function(x){return /^hi/i.test(x.lang)}),m=hi.filter(function(x){return /hemant|prabhat|\bmale\b/i.test(x.name)&&!/female/i.test(x.name)});return m[0]||hi[0]||null}
-function say(){if(said||!sp.parentNode)return;var u=new SpeechSynthesisUtterance('\u0930\u0947\u0921\u0915\u094d\u0930\u0947\u0928'),v=pick();u.lang='hi-IN';if(v){u.voice=v;u.lang=v.lang}u.pitch=.2;u.rate=.65;u.volume=1;u.onstart=function(){said=true};u.onerror=function(){};try{ss.cancel();ss.speak(u)}catch(e){}}
+function say(){if(!ok||said||!sp.parentNode)return;var u=new SpeechSynthesisUtterance('\u0930\u0947\u0921\u0915\u094d\u0930\u0947\u0928'),v=pick();u.lang='hi-IN';if(v){u.voice=v;u.lang=v.lang}u.pitch=.2;u.rate=.65;u.volume=1;u.onstart=function(){said=true;hideHint()};u.onerror=function(){if(!said)showHint()};try{ss.speak(u)}catch(e){showHint()}setTimeout(function(){if(!said)showHint()},900)}
+var ua=navigator.userActivation;if(ok&&ua&&!ua.hasBeenActive)setTimeout(showHint,calm?100:900);
 setTimeout(say,calm?200:1700);
-sp.addEventListener('pointerdown',say,{once:true});
+sp.addEventListener('click',function(){if(need){need=false;say();return}done()});
 })();
 })();
 </script>
 <script>
 (function(){var home=document.getElementById('main'),sup=document.getElementById('support'),leg=document.getElementById('legal'),sg=document.getElementById('submitpage'),base=document.title,links=document.querySelectorAll('header nav a,.sheet a');
-function route(){var h=location.hash.slice(1),isS=(h==='help-support'||h==='contact'||h==='faq'),isL=(h==='privacy'||h==='terms'),isG=(h==='submit-game');
+function goPub(u){u=u||'https://publish.redkrane.com';try{if(window.top!==window.self&&window.open(u,'_blank','noopener'))return}catch(x){}location.href=u}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="https://publish.redkrane.com"]');if(!a)return;e.preventDefault();goPub(a.href)});
+function route(){var h=location.hash.slice(1),isS=(h==='help-support'||h==='contact'||h==='faq'),isL=(h==='privacy'||h==='terms'),isG=false;if(h==='submit-game'){try{history.replaceState(null,'',location.pathname+location.search)}catch(x){}goPub();return}
 if(h==='main')return;home.hidden=isS||isL||isG;sup.hidden=!isS;leg.hidden=!isL;sg.hidden=!isG;document.title=isS?'Help & Support | Redkrane':isG?'Submit Your Game | Redkrane':isL?(h==='privacy'?'Privacy Policy':'Terms of Use')+' | Redkrane':base;
 links.forEach(function(a){if(isS&&a.getAttribute('href')==='#help-support')a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 if(isG){scrollTo(0,0);return}if(isS||isL){var t=(h==='faq'||isL)&&document.getElementById(h);if(t)t.scrollIntoView();else scrollTo(0,0);return}
