@@ -1,9 +1,0 @@
-# Clean URLs for the single-page site. Each path serves index.html.
-# /privacy and /terms are real files (privacy.html, terms.html) and need no rule.
-/about             /index.html  200
-/publishing        /index.html  200
-/network           /index.html  200
-/faq               /index.html  200
-/help-support      /index.html  200
-/contact           /index.html  200
-/submission-guide  /index.html  200
