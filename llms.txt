@@ -1,0 +1,15 @@
+# REDKRANE
+
+> REDKRANE is an independent game publishing brand connecting game developers with publishing opportunities, marketing support, and a path to global audiences.
+
+- Website: https://redkrane.com/
+- Developer portal (game submissions): https://publish.redkrane.com/
+
+- Privacy Policy: https://redkrane.com/privacy
+- Terms of Use: https://redkrane.com/terms
+
+## Notes
+- Brand name: REDKRANE (not "Red Crane").
+- Developers keep their intellectual property unless a separate written assignment says otherwise.
+- Submitting a game does not guarantee acceptance or publication. Publishing arrangements require a mutually signed agreement.
+- REDKRANE is affiliated with FALKRON STUDIO.
