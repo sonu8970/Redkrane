@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<title>REDKRANE – Global Game Publishing</title>
+<title>REDKRANE – Global Game Publisher</title>
 <meta name="claude:search" content="Website of REDKRANE, an independent game publishing brand for independent developers and studios. Visitors read what REDKRANE does, how it works with developers and the developer trust principles, read the FAQs, and send a game submission or message. Black, red and white design with a battle-royale hero image and an animated logo intro. Similar to a game publisher or indie publishing label site.">
 <meta name="description" content="REDKRANE is an independent game publishing brand connecting ambitious game developers with publishing opportunities, marketing support, and a path to global audiences.">
 <link rel="canonical" href="https://redkrane.com/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="REDKRANE"><meta property="og:title" content="REDKRANE – Global Game Publishing"><meta property="og:description" content="REDKRANE is an independent game publishing brand connecting ambitious game developers with publishing opportunities, marketing support, and a path to global audiences."><meta property="og:url" content="https://redkrane.com/">
-<meta property="og:image" content="https://redkrane.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="REDKRANE – Global Game Publishing"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://redkrane.com/og-image.png"><meta name="twitter:title" content="REDKRANE – Global Game Publishing"><meta name="twitter:description" content="REDKRANE is an independent game publishing brand connecting ambitious game developers with publishing opportunities, marketing support, and a path to global audiences.">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"REDKRANE","url":"https://redkrane.com/","description":"REDKRANE is an independent game publishing brand connecting ambitious game developers with publishing opportunities, marketing support, and a path to global audiences.","address":{"@type":"PostalAddress","streetAddress":"2nd floor, NH552","addressLocality":"Tonk","addressRegion":"Rajasthan","postalCode":"304001","addressCountry":"IN"}},{"@type":"WebSite","name":"REDKRANE","url":"https://redkrane.com/"}]}</script>
+<meta property="og:type" content="website"><meta property="og:site_name" content="REDKRANE"><meta property="og:title" content="REDKRANE – Global Game Publisher"><meta property="og:description" content="REDKRANE is an independent game publishing brand connecting ambitious game developers with publishing opportunities, marketing support, and a path to global audiences."><meta property="og:url" content="https://redkrane.com/">
+<meta property="og:image" content="https://redkrane.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="REDKRANE – Global Game Publisher"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://redkrane.com/og-image.png"><meta name="twitter:title" content="REDKRANE – Global Game Publisher"><meta name="twitter:description" content="REDKRANE is an independent game publishing brand connecting ambitious game developers with publishing opportunities, marketing support, and a path to global audiences.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"REDKRANE","url":"https://redkrane.com/","description":"REDKRANE is an independent game publishing brand connecting ambitious game developers with publishing opportunities, marketing support, and a path to global audiences.","address":{"@type":"PostalAddress","streetAddress":"2nd floor, NH552","addressLocality":"Tonk","addressRegion":"Rajasthan","postalCode":"304001","addressCountry":"IN"}},{"@type":"WebSite","name":"REDKRANE","url":"https://redkrane.com/","dateModified":"2026-12-10"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -534,6 +534,7 @@ header:not(.sc) .brand img.wm{filter:brightness(0) invert(1)}
     <div class="card"><h3>Long-Term Growth</h3><p>Building games and communities that last.</p></div>
   </div>
   <p class="small-note">REDKRANE is affiliated with FALKRON STUDIO.</p>
+  <p class="small-note">Last updated: December 2026.</p>
 </div></section>
 
 <section id="publishing"><div class="wrap">
@@ -740,6 +741,7 @@ document.addEventListener('keydown',function(){if(!said)say()});
 (function(){var real=/^https?:$/.test(location.protocol)&&!/claude/i.test(location.hostname),P=['about','publishing','network','faq','help-support','contact','submission-guide'],S=['privacy','terms'];
 window.RKH=function(){var h=location.hash.slice(1);if(!real)return h;var p=location.pathname.replace(/^\/+|\/+$/g,'');return P.indexOf(p)>-1?p:h};
 if(!real)return;
+var hs=location.hash.slice(1);if(S.indexOf(hs)>-1){location.replace('/'+hs);return}if(P.indexOf(hs)>-1&&(location.pathname==='/'||location.pathname==='/index.html')){history.replaceState(null,'','/'+hs)}
 document.querySelectorAll('a[href^="#"]').forEach(function(a){var n=a.getAttribute('href').slice(1);if(n==='top'||n==='main'){a.setAttribute('data-rk','top');a.setAttribute('href','/')}else if(P.indexOf(n)>-1){a.setAttribute('data-rk',n);a.setAttribute('href','/'+n)}else if(S.indexOf(n)>-1){a.setAttribute('href','/'+n)}});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-rk]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();var u=a.getAttribute('href');if(location.pathname!==u||location.hash)history.pushState(null,'',u);window.dispatchEvent(new Event('popstate'))})})();
 </script>
